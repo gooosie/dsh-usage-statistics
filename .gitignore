@@ -1,0 +1,8 @@
+node_modules/
+lib/
+*.tgz
+*.log
+.dsh/
+.env
+.env.*
+.npmrc
