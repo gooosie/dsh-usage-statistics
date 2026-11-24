@@ -55,6 +55,10 @@ dsh plugin --profile desktop remove dsh-usage-ledger
 
 Web 用 `--profile web`。卸载后重启对应的 DSH 实例。
 
+## 致谢
+
+用量统计页面的概览、趋势图和请求日志布局参考了 CC Switch 的用量仪表盘。[CC Switch 用量统计](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/4-proxy/4.4-usage.md)
+
 ## 许可
 
 [MIT](LICENSE) · [第三方许可与来源](THIRD_PARTY_NOTICES.md)
