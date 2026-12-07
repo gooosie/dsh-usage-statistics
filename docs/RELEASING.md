@@ -25,8 +25,9 @@ the bundle patch, package manifest, both READMEs, MIT license and third-party
 notices. Tests, source, local profiles, credentials, logs and release reports
 stay out of npm. Confirm the archive includes Zod's MIT notice and that the
 CC Switch attribution matches the pinned source revision. Keep local test logs,
-screenshots, browser state, audit reports and temporary profiles outside the
-checkout. Confirm `git status --short` contains only intended source changes.
+debug screenshots, browser state, audit reports and temporary profiles outside
+the checkout. Documentation screenshots belong in `docs/images/` and must use
+synthetic data. Confirm `git status --short` contains only intended source changes.
 
 ## DSH integration
 

@@ -1,17 +1,22 @@
 # DSH 用量统计
 
-[English](README.md)
+[English](README.md) | **简体中文**
 
 DeepSeek Harness 社区插件，从会话库统计模型请求、Token 趋势、缓存命中率和估算成本。
 在侧栏「插件」下方打开「用量统计」，按日期、供应商、模型和请求状态筛选；
 点击趋势图下钻明细，从请求行打开原会话。支持简体中文和英文。
 
-这是独立于 DeepSeek 的非官方插件。已实测 DSH **0.2.2-rc.5 Web**；Desktop
-使用相同的浏览器界面，但尚未在原生桌面壳中实测。命令行运行需要 **Node.js 24.9.0+**。
+![DeepSeek 与 OpenAI 演示数据的用量统计](https://raw.githubusercontent.com/gooosie/dsh-usage-statistics/main/docs/images/usage-statistics-zh-CN.png)
+
+*截图使用 `deepseek-account` / `deepseek-flash` 和 `openai-codex` / `gpt-6.2-sol`
+的 302 条合成请求，按供应商分为连续使用时段，所有数字仅用于演示。*
+
+这是独立于 DeepSeek 的非官方插件。已实测 DSH **0.2.2-rc.5 Web 和 Desktop**。
+命令行运行需要 **Node.js 24.9.0+**。
 
 ## 安装
 
-首次发布到 npm 后，在桌面端打开「插件」，选择安装现有插件，填入：
+在桌面端打开「插件」，选择安装现有插件，填入：
 
 ```text
 @gooosie/dsh-usage-statistics

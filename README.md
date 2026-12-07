@@ -1,6 +1,6 @@
 # DSH Usage Statistics
 
-[简体中文](README.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md)
 
 A community plugin for DeepSeek Harness that shows request usage, token trends,
 cache hit rates and estimated costs from your session store. Open **Usage
@@ -8,14 +8,18 @@ Statistics** under **Plugins** in the sidebar. Filter by date, provider, model o
 request status, drill into a chart bucket, and open the original session from a
 request row. English and Simplified Chinese are supported.
 
-This is an unofficial plugin, independent of DeepSeek. Tested with DSH
-**0.2.2-rc.5 Web**; Desktop uses the same browser surface but has not yet been
-smoke-tested in the native shell. CLI use requires **Node.js 24.9.0+**.
+![Usage Statistics with DeepSeek and OpenAI demo data](https://raw.githubusercontent.com/gooosie/dsh-usage-statistics/main/docs/images/usage-statistics-en.png)
+
+*302 synthetic requests using `deepseek-account` / `deepseek-flash` and
+`openai-codex` / `gpt-6.2-sol`, arranged in consecutive provider periods.*
+
+This is an unofficial plugin, independent of DeepSeek. Verified with DSH
+**0.2.2-rc.5 Web and Desktop**. CLI use requires **Node.js 24.9.0+**.
 
 ## Install
 
-After the first npm release, open **Plugins** in the Desktop app, choose the
-option to install an existing plugin, and enter:
+Open **Plugins** in the Desktop app, choose the option to install an existing
+plugin, and enter:
 
 ```text
 @gooosie/dsh-usage-statistics

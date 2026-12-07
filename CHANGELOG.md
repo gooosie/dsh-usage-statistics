@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-08
 
 - Initial community usage statistics plugin for DeepSeek Harness.
 - Request, provider and model views with token trends, cache hit rates, status
