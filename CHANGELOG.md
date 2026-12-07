@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-08
+
+- Refresh the English and Chinese READMEs and simplify contributor documentation.
+
 ## 0.1.0 — 2026-12-08
 
 - Initial community usage statistics plugin for DeepSeek Harness.

@@ -1,6 +1,6 @@
 {
   "name": "@gooosie/dsh-usage-statistics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Usage statistics, token trends, estimated costs, and editable pricing for DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
@@ -91,10 +91,18 @@
     "@deepseek-ai/schemastery": "^3.19.0"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-llm": { "optional": true },
-    "@deepseek-ai/dsh-storage-domain": { "optional": true },
-    "@deepseek-ai/dsh-typert-protocol": { "optional": true },
-    "@deepseek-ai/schemastery": { "optional": true }
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-storage-domain": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-typert-protocol": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.1.0",
