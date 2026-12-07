@@ -273,8 +273,8 @@ test('preferences and session view state persist cleanly and ignore corrupted en
   })
 })
 
-test('remote protocol uses isolated dsh-usage-ledger identifiers', () => {
-  assert.equal(TYPERT.package, 'dsh-usage-ledger')
+test('remote protocol belongs to the scoped usage statistics package', () => {
+  assert.equal(TYPERT.package, '@gooosie/dsh-usage-statistics')
   assert.equal(serviceKey, 'usage-ledger')
   assert.equal(namespace, 'usageLedger')
   assert.equal(action, 'usageLedger/query')

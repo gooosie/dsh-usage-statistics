@@ -1,39 +1,77 @@
-# dsh-usage-ledger（DSH 用量账本）
+# DSH Usage Statistics
 
-在 DeepSeek Harness 左侧「插件」下方打开「用量统计」。按日期、供应商和模型查看总成本、请求数、真实消耗 Tokens、缓存命中率与分时/分日趋势；点击任意 KPI 卡片即可切换趋势图指标，点击趋势柱体可下钻筛选明细。请求日志支持状态筛选、自定义显示列、展开查看成本分项与耗时或一键打开原会话。
+[简体中文](README.zh-CN.md)
 
-## 安装
+A community plugin for DeepSeek Harness that shows request usage, token trends,
+cache hit rates and estimated costs from your session store. Open **Usage
+Statistics** under **Plugins** in the sidebar. Filter by date, provider, model or
+request status, drill into a chart bucket, and open the original session from a
+request row. English and Simplified Chinese are supported.
 
-这是一个 DeepSeek Harness 社区插件，支持 DSH `0.2.2-rc.5` 的 Web 和 Desktop Profile。若通过命令行运行 DSH，需要 Node.js `24.9.0` 或更新版本。
+This is an unofficial plugin, independent of DeepSeek. Tested with DSH
+**0.2.2-rc.5 Web**; Desktop uses the same browser surface but has not yet been
+smoke-tested in the native shell. CLI use requires **Node.js 24.9.0+**.
 
-从 npm 安装：
+## Install
 
-```powershell
-dsh plugin --profile desktop add dsh-usage-ledger
+After the first npm release, open **Plugins** in the Desktop app, choose the
+option to install an existing plugin, and enter:
+
+```text
+@gooosie/dsh-usage-statistics
 ```
 
-本地开发链接安装（先在插件目录运行 `npm ci` 和 `npm run build`）：
+For Web, use the CLI:
 
-```powershell
-dsh plugin --profile desktop add 'link:<插件目录的绝对路径>'
+```sh
+dsh plugin --profile web add @gooosie/dsh-usage-statistics
 ```
 
-Web 用 `--profile web`。重启对应的 DSH 实例以加载插件。
+Restart the corresponding DSH instance if requested after installation. Desktop
+owns its profile and must be managed through the app's plugin manager. No manual
+profile entry or second installer is needed.
 
-## 数据口径
+For a source checkout, run `npm ci` and `npm run build`, then install it locally:
 
-- 通过当前 Profile 的 DSH 会话存储读取历史和已经记录的模型请求。默认使用当前 `DSH_HOME` 的共享会话库。每次尝试单独计数，跳过会话分支继承的请求。
-- 总 Tokens 包含新增输入、缓存读取和写入，以及输出。缓存命中率按已知输入 Tokens 加权。日志未记录的字段显示为 `—`。
+```sh
+dsh plugin --profile web add 'link:<absolute-path-to-this-checkout>'
+```
 
-## 成本与定价
+## Usage and pricing
 
-- 逐条按新增输入、输出、缓存读取和写入的单价估算。汇总显示参与计算的请求数，单价或用量不足的请求显示 `—`。
-- 内置 GPT、Claude、Gemini 和 DeepSeek 常用模型。Codex 订阅请求按相同的 API 单价折算。OpenAI 等模型沿用 CC Switch 的基础标准价。 [CC Switch 价目表](https://github.com/farion1231/cc-switch/blob/fea70d7b69068dc52a957cc8a8a5743d918db558/src-tauri/src/database/schema.rs#L1801)
-- DeepSeek 用请求开始时间判断峰谷，开始时间缺失时用记录时间。北京时间周一至周五 9–12 点和 14–18 点为高峰，周末和节假日全天为闲时。闲时按峰价的 50% 计算。包含 2026、2027 年假期及 2026 年 8 月 17 日、9 月 10 日生效的价目。DeepSeek 缓存写入使用缓存未命中输入价。 [DeepSeek 定价](https://api-docs.deepseek.com/quick_start/pricing/) · [2026 年放假安排](https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html) · [2027 年放假安排](https://www.dxh.gov.cn/ZWGK/zc_zwgk/ZFWJ/TZGG/202611/t20261106_2875104.shtml)
-- 在「定价」可编辑和新增美元／百万 Tokens 单价，供应商留空时应用到同名模型。手动价保存在当前 DSH 数据目录，查询历史时也会用它重算成本。按供应商设置的价格优先于同模型的通用价格，手动编辑可恢复默认。
-- 从改名前的本地 `dsh-usage-stats` 原型切换时，首次启动会导入旧版手动单价，并优先保留新版已保存的同项单价。
+- Reads recorded model attempts from the current profile's session store,
+  respecting DSH session access. Retries count individually; inherited branch
+  history does not count again. Missing measurements display `—`.
+- Total tokens include fresh input, cache reads, cache writes and output. Cache
+  hit rates are weighted by known input usage. Date ranges use the browser's
+  local time zone; DeepSeek tariffs use Beijing time.
+- Costs are USD estimates from recorded tokens and built-in or custom rates,
+  not provider invoices. Unknown usage or prices remain unpriced. Subscription
+  requests are valued at equivalent API rates, not subscription charges.
+- Open **Pricing** to add or edit rates in USD per million tokens. A blank
+  provider applies to all providers for that model. Provider-specific prices
+  take precedence; saved edits override profile configuration. Reset removes
+  the saved edit. Current overrides also recalculate historical estimates.
+- Manual prices stay in DSH storage; display preferences stay in the browser.
+  The plugin sends no usage telemetry and makes no external pricing requests.
 
-也可以通过插件配置 `pricing` 指定供应商和模型的单价。以下为示例。
+Built-in GPT, Claude and Gemini standard short-context rates come from a pinned
+[CC Switch catalog](https://github.com/farion1231/cc-switch/blob/fea70d7b69068dc52a957cc8a8a5743d918db558/src-tauri/src/database/schema.rs#L1801).
+Long-context premiums, special service tiers and non-token charges are not
+included. Prices are bundled snapshots, not live quotes.
+
+[DeepSeek tariffs](https://api-docs.deepseek.com/quick_start/pricing/) use peak
+hours of 09:00–12:00 and 14:00–18:00 Beijing time, Monday–Friday, excluding Chinese
+public holidays; all other times cost 50% of peak rates. The plugin includes
+the [2026](https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html)
+and [2027](https://www.dxh.gov.cn/ZWGK/zc_zwgk/ZFWJ/TZGG/202611/t20261106_2875104.shtml)
+holiday calendars and the August 17 / September 10, 2026 tariff changes. Earlier
+DeepSeek requests stay unpriced unless an override is provided. Future holiday
+calendars require a plugin update. The request start time selects the tariff,
+falling back to its recorded time.
+
+Advanced users can override the automatically installed entry in their profile's
+`cordis.patch.yml`. This patch updates the existing entry:
 
 ```yaml
 - id: usage-ledger
@@ -47,18 +85,25 @@ Web 用 `--profile web`。重启对应的 DSH 实例以加载插件。
         cacheWrite: 1
 ```
 
-## 卸载
+## Uninstall
 
-```powershell
-dsh plugin --profile desktop remove dsh-usage-ledger
+Remove the package through **Plugins** in Desktop. For Web:
+
+```sh
+dsh plugin --profile web remove @gooosie/dsh-usage-statistics
 ```
 
-Web 用 `--profile web`。卸载后重启对应的 DSH 实例。
+Restart DSH if requested. Saved prices and browser
+preferences are retained; uninstall does not delete session history.
 
-## 致谢
+## Development and license
 
-用量统计页面的概览、趋势图和请求日志布局参考了 CC Switch 的用量仪表盘。[CC Switch 用量统计](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/4-proxy/4.4-usage.md)
+See [Contributing](https://github.com/gooosie/dsh-usage-statistics/blob/main/CONTRIBUTING.md),
+[Security](https://github.com/gooosie/dsh-usage-statistics/blob/main/SECURITY.md),
+[Changelog](https://github.com/gooosie/dsh-usage-statistics/blob/main/CHANGELOG.md)
+and the [release checklist](https://github.com/gooosie/dsh-usage-statistics/blob/main/docs/RELEASING.md).
 
-## 许可
+The overview, trend chart and request log were inspired by
+[CC Switch's Usage Statistics](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/en/4-proxy/4.4-usage.md).
 
-[MIT](LICENSE) · [第三方许可与来源](THIRD_PARTY_NOTICES.md)
+[MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

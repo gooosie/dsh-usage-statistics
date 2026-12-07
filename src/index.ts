@@ -11,7 +11,7 @@ import { openPricingStore } from './pricing-store.ts'
 import { namespace, priceSchema, serviceKey, type ListedPrice, type Price, type PriceKey, type Query, type UsageSnapshot } from './remote.ts'
 import { summarize } from './summarize.ts'
 
-export const name = 'dsh-usage-ledger'
+export const name = '@gooosie/dsh-usage-statistics'
 export const inject = ['sessionPersistence', 'remoteAccess', 'storageDomain']
 
 const rate = Schema.number().min(0).max(1_000_000)

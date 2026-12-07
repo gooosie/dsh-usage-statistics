@@ -111,7 +111,7 @@ export const zh = {
 
 export type Copy = Record<keyof typeof zh, string>
 export const en: Copy = {
-  title: 'Usage statistics',
+  title: 'Usage Statistics',
   scope: 'Current session store',
   range: 'Date range',
   today: 'Today',

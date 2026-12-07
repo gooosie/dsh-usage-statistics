@@ -1,6 +1,6 @@
 import * as z from 'zod/mini'
 
-const packageName = 'dsh-usage-ledger'
+const packageName = '@gooosie/dsh-usage-statistics'
 export const serviceKey = 'usage-ledger'
 export const namespace = 'usageLedger'
 export const action = 'usageLedger/query'
