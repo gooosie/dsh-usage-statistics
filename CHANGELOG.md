@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-15
+
+- Support DSH 0.3.x from `0.3.0-rc.2` and keep support for 0.2.x from `0.2.2-rc.5`.
+
 ## 0.1.1 — 2026-12-08
 
 - Refresh the English and Chinese READMEs and simplify contributor documentation.

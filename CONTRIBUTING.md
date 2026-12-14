@@ -4,7 +4,9 @@ Bug reports and focused pull requests are welcome.
 
 ## Setup & verification
 
-Requires Node.js `>=24.9.0` and DSH `0.2.2-rc.5`.
+Use Node.js `^24.22.3 || >=26.13.1` to develop against DSH `0.3.0-rc.2`.
+For compatibility changes, also check DSH `0.2.2-rc.5` with its own dependencies.
+Keep `engines.dsh` and the DSH peer ranges in sync.
 
 ```sh
 npm ci
