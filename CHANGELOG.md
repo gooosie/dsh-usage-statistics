@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-23
+
+- Support DSH `0.4.0-alpha.1` and its new Remote service key while keeping compatibility with 0.2.x and 0.3.x.
+
 ## 0.1.2 — 2026-12-15
 
 - Support DSH 0.3.x from `0.3.0-rc.2` and keep support for 0.2.x from `0.2.2-rc.5`.

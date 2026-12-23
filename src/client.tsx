@@ -27,6 +27,7 @@ interface BrowserAccess {
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
+    'remote:usageLedger': UsageClient
     'remote.usageLedger': UsageClient
   }
 }
@@ -49,7 +50,7 @@ function UsageIcon({ size }: { size: number }) {
 export async function apply(ctx: Context) {
   const dispose = await ctx.remote.$mount(contribution)
   ctx.effect(() => () => { void dispose() }, 'usage-ledger: remote')
-  const remote = ctx.get('remote.usageLedger')
+  const remote = ctx.get('remote:usageLedger') ?? ctx.get('remote.usageLedger')
   if (!remote) throw new Error('Usage ledger Remote did not mount.')
   const query = (input: Query) => unwrap(remote.query(input))
   const pricing = {

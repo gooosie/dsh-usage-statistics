@@ -59,6 +59,24 @@ new Script(read('lib/client.js'), { filename: 'lib/client.js' }).runInNewContext
 assert.equal(registration?.id, manifest.name, 'browser module ownership')
 assert.equal(typeof registration.factory, 'function')
 
+// Exercise the packed client with both the 0.4 and legacy Remote keys.
+for (const key of [`remote:${namespace}`, `remote.${namespace}`]) {
+  const lookups = []
+  let requested
+  const client = registration.factory(() => ({}))
+  await client.apply({
+    remote: { $mount: async () => async () => {} },
+    get(name) {
+      if (name === 'remoteAccess') return { whenAccess(action) { requested = action } }
+      lookups.push(name)
+      return name === key ? {} : undefined
+    },
+    effect() {},
+  })
+  assert.deepEqual(lookups, key.includes(':') ? [key] : [`remote:${namespace}`, key])
+  assert.equal(requested, `${namespace}/query`)
+}
+
 // Report only the filename and category, never the matching credential contents.
 const patterns = [
   ['API key', /\bsk-(?:proj-|ant-|live-)?[A-Za-z0-9_-]{20,}/],

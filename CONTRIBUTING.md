@@ -4,7 +4,7 @@ Bug reports and focused pull requests are welcome.
 
 ## Setup & verification
 
-Use Node.js `^24.22.3 || >=26.13.1` to develop against DSH `0.3.0-rc.2`.
+Use Node.js `^24.22.3 || >=26.13.1` to develop against DSH `0.4.0-alpha.1`.
 For compatibility changes, also check DSH `0.2.2-rc.5` with its own dependencies.
 Keep `engines.dsh` and the DSH peer ranges in sync.
 
