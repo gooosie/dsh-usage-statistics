@@ -16,9 +16,9 @@ A community plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepsee
 ## Requirements
 
 - DeepSeek Harness Web or Desktop on 0.3.x from `0.3.0-rc.2` or 0.2.x from `0.2.2-rc.5`.
-  Web also supports `0.4.0-alpha.1`, the only supported 0.4 prerelease so far.
+  Web also supports 0.4.x from `0.4.0-alpha.1` onward, including `0.4.0-rc.1`.
 - CLI / Web requires Node.js `>=24.9.0` and must meet the host's own requirements.
-  DSH `0.4.0-alpha.1` and `0.3.0-rc.2` require `^24.22.3 || >=26.13.1`. Desktop bundles Node.js.
+  DSH `0.4.0-rc.1` and `0.3.0-rc.2` require `^24.22.3 || >=26.13.1`. Desktop bundles Node.js.
 
 ## Install
 
