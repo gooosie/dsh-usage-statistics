@@ -1,5 +1,8 @@
 # Changelog
 
+Dates refer to changes in this repository. To see the publication dates on
+npm, run `npm view "@gooosie/dsh-usage-statistics" time`.
+
 ## 0.1.4 — 2026-12-27
 
 - Support DSH 0.4.x from `0.4.0-alpha.1`, including `0.4.0-rc.1`, and retain the existing 0.2.x and 0.3.x ranges.
